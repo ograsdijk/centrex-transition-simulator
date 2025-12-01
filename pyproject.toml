@@ -1,0 +1,15 @@
+[project]
+name = "centrex-transition-simulator"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "centrex-tlf>=0.1.6",
+    "ipykernel>=7.1.0",
+    "matplotlib>=3.10.7",
+    "numba>=0.62.1",
+    "plotly>=6.5.0",
+    "streamlit>=1.51.0",
+    "tqdm>=4.67.1",
+]
