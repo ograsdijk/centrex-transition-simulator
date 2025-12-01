@@ -2,12 +2,9 @@ import pickle
 from pathlib import Path
 
 import numpy as np
-import numpy.typing as npt
 import streamlit as st
-import sympy as smp
-from centrex_tlf import hamiltonian
 
-from generate_obe_system import OBESolveResult, solve_obe, solve_obe_precompute
+from generate_obe_system import solve_obe_precompute
 from generate_transitions import Transition
 from plot_utils import generate_plot
 from utils import parse_transition
@@ -25,27 +22,11 @@ if "sorted_transitions" not in st.session_state:
         print("opened file")
     else:
         raise RuntimeError(
-            "No precomputed transitions found. Please run 'compute_transitions.py' to generate the required data."
+            "No sorted transitions found. Please run 'compute_transition_systems.py' to generate the required data."
         )
     st.session_state["sorted_transitions"] = sorted_transitions
 else:
     sorted_transitions = st.session_state["sorted_transitions"]
-
-
-# if "reduced_hamiltonian" not in st.session_state:
-#     if "hamiltonian" in pickled_files:
-#         with open(file_path / "hamiltonian.pkl", "rb") as f:
-#             reduced_hamiltonian: hamiltonian.reduced_hamiltonian.ReducedHamiltonianTotal = pickle.load(
-#                 f
-#             )
-#         print("opened file")
-#     else:
-#         raise RuntimeError(
-#             "No precomputed hamiltonian found. Please run 'compute_transitions.py' to generate the required data."
-#         )
-#     st.session_state["reduced_hamiltonian"] = reduced_hamiltonian
-# else:
-#     reduced_hamiltonian = st.session_state["reduced_hamiltonian"]
 
 if "precomputed_transitions" not in st.session_state:
     if "precomputed_transitions" in pickled_files:
@@ -54,7 +35,7 @@ if "precomputed_transitions" not in st.session_state:
         print("opened file")
     else:
         raise RuntimeError(
-            "No precomputed_transitions found. Please run 'compute_transitions.py' to generate the required data."
+            "No precomputed transitions found. Please run 'compute_transition_systems.py' to generate the required data."
         )
     st.session_state["precomputed_transitions"] = precomputed_transitions
 else:
@@ -114,15 +95,6 @@ def solve_system():
     if idx_select is None:
         raise ValueError("Transition of interest not found in transitions list.")
 
-    # result = solve_obe(
-    #     sorted_transitions[idx_select],
-    #     reduced_hamiltonian,
-    #     polarization_selector,
-    #     power_selector,
-    #     detuning_selector,
-    #     beamsize_selector,
-    #     velocity_selector,
-    # )
     result = solve_obe_precompute(
         sorted_transitions[idx_select],
         polarization_selector,

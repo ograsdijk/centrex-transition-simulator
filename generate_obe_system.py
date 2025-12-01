@@ -881,10 +881,6 @@ def solve_obe_precompute(
     excited_pop = sol.y[diag_flat_idx, :][indices_excited_compact, :].sum(axis=0).real
     nphotons = float(np.trapezoid(excited_pop, sol.t) * constants.Γ)
 
-    print(sol.y.shape)
-    print(sol.y[diag_flat_idx, :].shape)
-    print(indices_excited_compact)
-
     # Evaluate Gaussian profile at solution time points
     expr = gaussian_expr.subs(parameters[-3], t_center).subs(parameters[-2], sigma_t)
     gaussian_profile = np.array(
